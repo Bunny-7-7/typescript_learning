@@ -1,0 +1,26 @@
+{
+  "name": "typescript_learning",
+  "version": "1.0.0",
+  "description": "My Typescript Journey",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "ts":"node ./dist",
+    "compile":" npx tsc",
+    "dev":"npx tsc && node ./dist"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bunny-7-7/typescript_learning.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Bunny-7-7/typescript_learning/issues"
+  },
+  "homepage": "https://github.com/Bunny-7-7/typescript_learning#readme",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
