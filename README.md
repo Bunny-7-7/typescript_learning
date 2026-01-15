@@ -1,2 +1,2 @@
-typescript initial
+My Typescript Journey
 
