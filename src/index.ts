@@ -1,105 +1,138 @@
-// type narrowing using if else
-type Bodytype="suv"|"sedan"|"hatchback";
-type car={
-    bodytype:Bodytype,
-    wheelbase:number,
-    weight:number,
-    engine:number
+//forceful type assertion to get suggestions
+
+let num: any = 55;
+console.log((num as string).length)
+
+
+// any and unknown datatype
+let x: any = 10;
+let y: unknown = 5;
+
+x = "hello";
+y = "hey";
+console.log(x.length)
+//console.log(y.length) //this throws error without check below with check it works
+
+if (typeof y == "string") {
+    console.log(y.length)
 }
-const mySuv:car={bodytype:"suv",wheelbase:4000,weight:2000,engine:2.4};
-vehicle(mySuv);
-function vehicle(x:car){
-    if(x.bodytype=="suv")
-    {
-        console.log(`its a heavy boxy car with powerful engine ${x.engine} and a weight of ${x.weight}`)
-    }
-    else if(x.bodytype=='sedan')
-    {
-         console.log(`its a low clearence car with more luxury engine of ${x.engine} and a weight of ${x.weight}`)
-    }
-}
-function vehicleSwitch(x:car){
-    switch (x.bodytype) {
-        case "suv":
-                console.log(`its a heavy boxy car with powerful engine ${x.engine} and a weight of ${x.weight}`)
-            break;
-            case "sedan":
-                console.log(`its a low clearence car with more luxury engine of ${x.engine} and a weight of ${x.weight}`)
-                break;
-    }
+else {
+    console.log("not string")
 }
 
 
-// type narrowing using "typeof"
-function printvalue(val:string|number)
-{
-    if(typeof(val)=='string')
-    {
-        console.log("its a string:",val.toUpperCase())
+//type never
+type gender = "male" | "female";
+
+function test(human: gender) {
+    if (human == "male") {
+        console.log("male")
+    }
+    else if(human == "female") {
+        console.log("female")
     }
     else{
-        console.log("is a number:",val*2)
+    //    human //type never
     }
 }
-printvalue('bunny');
+test("female");
 
-
-
-// type narrowing using in in object
-type human={
-    height:number,
-    weight:number,
-    color:'white'|'black'|'brown',
-    type:"asian"|"italian"|"british"
+//interfaces prefered in classes and objects structuring. and type for other unions ,etc
+interface chaiorder{
+    milk:number,
+    masala:number,
+    hot:boolean
 }
 
-const bunny:human={
-    height:6.2,
-    weight:85,
-    color:"brown",
-    type:"asian",
+type chaiorder2={
+    milk:number,
+    masala:number,
+    hot:boolean
 }
 
-function checkHuman(human:human){
-    if("type" in human)
+class customer implements chaiorder{
+    milk; masala;hot
+    constructor(chai:chaiorder2)
     {
-        console.log(human.color);
+    this.milk=chai.milk;
+    this.masala=chai.masala;
+    this.hot=chai.hot;
     }
 }
-checkHuman(bunny);
+let cust2=new customer({milk:3,masala:2,hot:false});
+console.log(cust2)
 
 
-// type narrowing using "instanceof" in class
-class worker{
-name:string="ram";
-occupation:string="farmer";
+// combining 2 types into one 
+type typ1={
+    username:string,
+    occupation:string
 }
-type levels="l1"|"l2"|"l3";
-class manager{
-    managerName:string;
-     managerLevel:levels;
-     constructor(name:string,level:levels)
-     {
-        this.managerName=name;
-        this.managerLevel=level;
-     }
+type typ2={
+    age:number,
+    gender:"male"|"female"
 }
-const emp1=new worker;
-const mngr1=new manager("jimmy","l2");
+type typ=typ1&typ2;
 
-function printclass(val:object)
-{
-    if(val instanceof worker)
-    {
-        console.log("workername",val.name)
-    }
-    else if(val instanceof manager){
-        console.log("managername",val.managerName)
-    }
+let obj:typ={username:"bunny",occupation:"student",age:0,gender:"male"}
+console.log(obj)
+
+
+//optional values in type
+type profile={
+    username:string,
+    bio?:string
+}
+let u1:profile={username:"bunny"};
+let u2:profile={username:"bunny",bio:"bio"}
+
+//Readonly values
+type rdonly={
+    readonly appname:string,
+    totaluser:number
+}
+let u3:rdonly={totaluser:200,appname:"carx"} //once intialized cant be changed
+//u3.appname="carx2"; //error
+
+
+//partial and required in types
+type typ3={
+    name:string,
+    gender:"male"|"female",
+    age?:number,
 }
 
-printclass(mngr1)
+const obj1:Partial<typ3>={
+    
+}
+const obj2:Required<typ3>={
+    name:"bunny",
+    gender:"male",
+    age:0
+}
+console.log("obj1",obj1)
+console.log("obj2",obj2)
 
 
+//pick and omit in types
+type portfolio={
+    level:number,
+    score:number,
+    heroname:string,
+    herolevel:number
+}
 
+type player1=Pick<portfolio,"score"|"heroname">; //pick operation
+let obj3:player1={
+    score:99,
+    heroname:"ken"
+}
+console.log(obj3)
 
+type player2=Omit<portfolio,"score">; //omit operation
+let obj4:player2={
+    level:99,
+    heroname:"touka",
+    herolevel:101
+}
+console.log(obj4)
